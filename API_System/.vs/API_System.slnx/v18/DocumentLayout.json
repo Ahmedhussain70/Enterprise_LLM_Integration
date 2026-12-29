@@ -1,0 +1,140 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\AI Integration\\API_System\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\controllers\\accountingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\controllers\\accountingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\controllers\\inventorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|d:\\ai integration\\api_system\\api_system\\api_system.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{EA7EC097-BEC6-A8E1-6B2A-491D55CBCB60}|API_System\\API_System.csproj|solutionrelative:api_system\\api_system.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\appsettings.json",
+              "RelativeDocumentMoniker": "API_System\\appsettings.json",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\appsettings.json",
+              "RelativeToolTip": "API_System\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-06T17:02:15.178Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "InventoryController.cs",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\Controllers\\InventoryController.cs",
+              "RelativeDocumentMoniker": "API_System\\Controllers\\InventoryController.cs",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\Controllers\\InventoryController.cs",
+              "RelativeToolTip": "API_System\\Controllers\\InventoryController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T17:00:48.225Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AIController.cs",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\Controllers\\AIController.cs",
+              "RelativeDocumentMoniker": "API_System\\Controllers\\AIController.cs",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\Controllers\\AIController.cs",
+              "RelativeToolTip": "API_System\\Controllers\\AIController.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAA9wBMAAABpAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:52:27.195Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountingController.cs",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\Controllers\\AccountingController.cs",
+              "RelativeDocumentMoniker": "API_System\\Controllers\\AccountingController.cs",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\Controllers\\AccountingController.cs",
+              "RelativeToolTip": "API_System\\Controllers\\AccountingController.cs",
+              "ViewState": "AgIAAH4AAAAAAAAAAADwv5AAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:49:20.834Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "API_System\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "API_System\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:44:44.547Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\Program.cs",
+              "RelativeDocumentMoniker": "API_System\\Program.cs",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\Program.cs",
+              "RelativeToolTip": "API_System\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T16:40:58.158Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "API_System.http",
+              "DocumentMoniker": "D:\\AI Integration\\API_System\\API_System\\API_System.http",
+              "RelativeDocumentMoniker": "API_System\\API_System.http",
+              "ToolTip": "D:\\AI Integration\\API_System\\API_System\\API_System.http",
+              "RelativeToolTip": "API_System\\API_System.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-12-06T16:40:04.144Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
