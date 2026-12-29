@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – AI Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/admin.css" />
+  <style>
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+    }
+    .login-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 16px 40px #0001;
+    }
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .login-header h1 { margin: 0; font-size: 1.25rem; }
+    .login-header p { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-header">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>AI Platform Sign In</h1>
+          <p>Authenticate with your platform account</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="form-card" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="login-email">Email <span class="required-mark">*</span></label>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="login-password">Password <span class="required-mark">*</span></label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <button id="login-submit" type="submit" class="btn btn-primary" style="width: 100%;">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Sign In</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/form-utils.js"></script>
+  <script src="/static/login.js"></script>
+</body>
+</html>

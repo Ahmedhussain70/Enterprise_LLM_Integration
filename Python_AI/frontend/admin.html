@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – AI Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>Admin Platform</h1>
+          <p class="subtitle">Centralized Management</p>
+        </div>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <button type="button" class="nav-btn active" data-section="systems">Systems &amp; Endpoints</button>
+        <button type="button" class="nav-btn" data-section="skills">AI Skills</button>
+        <button type="button" class="nav-btn" data-section="tools">Dynamic Tools</button>
+        <button type="button" class="nav-btn" data-section="users">Users &amp; Roles</button>
+        <button type="button" class="nav-btn" data-section="executions">Execution Center</button>
+        <button type="button" class="nav-btn" data-section="config">Runtime Config</button>
+        <button type="button" class="nav-btn" data-section="audit">Audit &amp; Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="admin-user-badge" class="admin-user-badge">Not signed in</div>
+        <a href="/" class="btn btn-secondary">AI Chat</a>
+        <button id="admin-logout-btn" type="button" class="btn btn-secondary">Logout</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div id="auth-gate" class="panel" hidden>
+        <div class="form-header">
+          <h2>Administrator Authentication Required</h2>
+          <p id="auth-gate-msg">Provide a valid Admin Bearer token to access the management console.</p>
+        </div>
+        <form id="token-form" class="inline-form" style="margin-top: 14px;" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="admin-token-input">Admin Bearer JWT <span class="required-mark">*</span></label>
+            <input id="admin-token-input" name="token" type="password" placeholder="Paste Admin Bearer JWT..." required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 23px;">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Authenticate</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="admin-content" hidden>
+        <!-- Systems & System Details -->
+        <section id="sec-systems" class="admin-section">
+          <div class="section-header">
+            <h2>Systems Management</h2>
+            <button id="toggle-add-system" type="button" class="btn btn-primary">+ Add System</button>
+          </div>
+
+          <form id="add-system-form" class="panel form-card" hidden novalidate>
+            <div class="form-header">
+              <h3>Register New External System</h3>
+              <p>Define connection settings and optionally scaffold the Python system module.</p>
+            </div>
+
+            <div class="form-section">
+              <p class="form-section-title">1. System Identity</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="sys-key">System Key <span class="required-mark">*</span></label>
+                  <input id="sys-key" name="system_key" placeholder="e.g. hr, fleet, crm" required />
+                  <span class="field-hint">Lowercase letters, numbers, and underscores only (2–48 chars).</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sys-name">Display Name <span class="required-mark">*</span></label>
+                  <input id="sys-name" name="name" placeholder="e.g. HR System" required />
+                </div>
+                <div class="form-field col-span-full">
+                  <label class="form-label" for="sys-desc">Description</label>
+                  <input id="sys-desc" name="description" placeholder="Brief summary of the system's domain and responsibilities" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="form-section-title">2. Connection &amp; Authentication</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="sys-url">Base URL <span class="required-mark">*</span></label>
+                  <input id="sys-url" name="base_url" placeholder="http://localhost:5086" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sys-auth-scheme">Authentication Scheme <span class="required-mark">*</span></label>
+                  <select id="sys-auth-scheme" name="auth_scheme">
+                    <option value="none">No Auth</option>
+                    <option value="bearer_env">Bearer Token (Static Env Var)</option>
+                    <option value="bearer_user">Bearer Token (User)</option>
+                  </select>
+                </div>
+                <div class="form-field col-span-full">
+                  <label class="form-label" for="sys-env-var">Environment Variable Name</label>
+                  <input id="sys-env-var" name="auth_env_var" placeholder="e.g. DOTNET_API_TOKEN (optional)" />
+                  <span class="field-hint">Uppercase env var name only — never paste raw secrets.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <p class="form-section-title">3. Code Generation</p>
+              <div class="checkbox-group">
+                <label class="checkbox-row">
+                  <input type="checkbox" name="generate_code" checked />
+                  <span>Generate Python Module Folders (<code>app/systems/&lt;key&gt;/</code>, service, routes)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-outline">Reset</button>
+              <button type="button" id="cancel-add-system" class="btn btn-outline">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Create System</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="systems-list" class="card-grid"></div>
+
+          <div id="system-details-panel" class="panel" hidden>
+            <div class="section-header">
+              <div>
+                <h3 id="detail-sys-title">System Details</h3>
+                <p id="detail-sys-meta" class="muted"></p>
+              </div>
+              <div class="row-actions">
+                <button id="btn-edit-system" type="button" class="btn btn-outline">Edit System</button>
+                <button id="btn-generate-system-files" type="button" class="btn btn-outline">Generate Project Files</button>
+                <button id="btn-toggle-system" type="button" class="btn btn-outline">Enable / Disable</button>
+                <button id="btn-add-endpoint" type="button" class="btn btn-primary">+ Add Endpoint</button>
+                <button id="btn-delete-system" type="button" class="btn btn-danger">Delete System</button>
+              </div>
+            </div>
+
+            <form id="edit-system-form" class="panel form-card" hidden novalidate>
+              <div class="form-header">
+                <h4>Edit System</h4>
+                <p>Update system configuration and synchronize the actual project folder, imports, and metadata.</p>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">1. System Identity</p>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="edit-sys-key">System Key <span class="required-mark">*</span></label>
+                    <input id="edit-sys-key" name="system_key" required />
+                    <span class="field-hint">Renaming a non-built-in key renames its folder and updates imports.</span>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-sys-name">Display Name <span class="required-mark">*</span></label>
+                    <input id="edit-sys-name" name="name" required />
+                  </div>
+                  <div class="form-field col-span-full">
+                    <label class="form-label" for="edit-sys-desc">Description</label>
+                    <input id="edit-sys-desc" name="description" placeholder="Brief summary of the system" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">2. Connection &amp; Auth</p>
+                <div class="form-grid">
+                  <div class="form-field col-span-full">
+                    <label class="form-label" for="edit-sys-url">Base URL <span class="required-mark">*</span></label>
+                    <input id="edit-sys-url" name="base_url" type="url" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-sys-auth">Auth Scheme</label>
+                    <select id="edit-sys-auth" name="auth_scheme">
+                      <option value="none">None</option>
+                      <option value="bearer_env">Bearer Token (Env Var)</option>
+                      <option value="api_key_env">API Key (Env Var)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-sys-env-var">Environment Variable Name</label>
+                    <input id="edit-sys-env-var" name="auth_env_var" placeholder="e.g. DOTNET_API_TOKEN (optional)" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">3. Filesystem Sync</p>
+                <div class="checkbox-group">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="sync_filesystem" checked />
+                    <span>Synchronize changes to project files (<code>app/systems/&lt;key&gt;/</code>, imports, router, container)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="cancel-edit-system" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Update System</span>
+                </button>
+              </div>
+            </form>
+
+            <form id="edit-endpoint-form" class="panel form-card" hidden novalidate>
+              <div class="form-header">
+                <h4>Edit Endpoint</h4>
+                <p>Update endpoint details and synchronize generated Python implementation when applicable.</p>
+              </div>
+              <input type="hidden" id="edit-ep-id" name="endpoint_id" />
+
+              <div class="form-section">
+                <p class="form-section-title">1. Endpoint Definition</p>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="edit-ep-name">Endpoint Name <span class="required-mark">*</span></label>
+                    <input id="edit-ep-name" name="name" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-ep-method">HTTP Method <span class="required-mark">*</span></label>
+                    <select id="edit-ep-method" name="method">
+                      <option value="GET">GET</option>
+                      <option value="POST">POST</option>
+                      <option value="PUT">PUT</option>
+                      <option value="PATCH">PATCH</option>
+                      <option value="DELETE">DELETE</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-ep-path">API Path <span class="required-mark">*</span></label>
+                    <input id="edit-ep-path" name="path" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="edit-ep-timeout">Timeout (seconds) <span class="required-mark">*</span></label>
+                    <input id="edit-ep-timeout" name="timeout_seconds" type="number" min="1" max="120" required />
+                  </div>
+                  <div class="form-field col-span-full">
+                    <label class="form-label" for="edit-ep-desc">Description</label>
+                    <input id="edit-ep-desc" name="description" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="section-header" style="margin-bottom:8px;">
+                  <p class="form-section-title" style="margin:0;">2. Function Parameters</p>
+                  <button type="button" id="edit-ep-add-param" class="btn btn-outline btn-sm">+ Add Parameter</button>
+                </div>
+                <div id="edit-ep-params-list" class="params-builder-list"></div>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">3. Options</p>
+                <div class="checkbox-group">
+                  <label class="checkbox-row"><input type="checkbox" name="delete_permitted" /> <span>Permit DELETE</span></label>
+                  <label class="checkbox-row"><input type="checkbox" name="sync_filesystem" checked /> <span>Synchronize changes to Python files</span></label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="cancel-edit-endpoint" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Update Endpoint</span>
+                </button>
+              </div>
+            </form>
+
+            <form id="add-endpoint-form" class="panel form-card" hidden novalidate>
+              <div class="form-header">
+                <h4>Add Endpoint</h4>
+                <p>Register an API endpoint under this system and optionally expose it as an AI tool.</p>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">1. Endpoint Definition</p>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="ep-name">Endpoint Name <span class="required-mark">*</span></label>
+                    <input id="ep-name" name="name" placeholder="e.g. cash_flow (snake_case)" required />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="ep-method">HTTP Method <span class="required-mark">*</span></label>
+                    <select id="ep-method" name="method">
+                      <option value="GET">GET</option>
+                      <option value="POST">POST</option>
+                      <option value="PUT">PUT</option>
+                      <option value="PATCH">PATCH</option>
+                      <option value="DELETE">DELETE</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="ep-path">API Path <span class="required-mark">*</span></label>
+                    <input id="ep-path" name="path" placeholder="/api/system/resource" required />
+                    <span class="field-hint">Must start with <code>/</code> and contain no <code>..</code> segments.</span>
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="ep-timeout">Timeout (seconds) <span class="required-mark">*</span></label>
+                    <input id="ep-timeout" name="timeout_seconds" type="number" value="30" min="1" max="120" required />
+                  </div>
+                  <div class="form-field col-span-full">
+                    <label class="form-label" for="ep-desc">Description</label>
+                    <input id="ep-desc" name="description" placeholder="What this endpoint returns or modifies" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="section-header" style="margin-bottom:8px;">
+                  <p class="form-section-title" style="margin:0;">2. Function Parameters</p>
+                  <button type="button" id="add-ep-add-param" class="btn btn-outline btn-sm">+ Add Parameter</button>
+                </div>
+                <div id="add-ep-params-list" class="params-builder-list"></div>
+              </div>
+
+              <div class="form-section">
+                <p class="form-section-title">3. Capabilities &amp; Permissions</p>
+                <div class="checkbox-group">
+                  <label class="checkbox-row"><input type="checkbox" name="register_as_tool" /> <span>Register as AI Tool</span></label>
+                  <label class="checkbox-row"><input type="checkbox" name="delete_permitted" /> <span>Permit DELETE</span></label>
+                  <label class="checkbox-row"><input type="checkbox" name="generate_code" checked /> <span>Generate Endpoint Code</span></label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="reset" class="btn btn-outline">Reset</button>
+                <button type="button" id="cancel-add-endpoint" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-primary">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-label">Save Endpoint</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Method</th>
+                    <th>Path</th>
+                    <th>Timeout</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="detail-endpoints-body"></tbody>
+              </table>
+            </div>
+
+            <div id="executor-output" class="code-box" hidden></div>
+          </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="sec-skills" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>AI Skills Management</h2>
+            <button id="toggle-add-skill" type="button" class="btn btn-primary">+ Create Skill</button>
+          </div>
+          <form id="add-skill-form" class="panel form-card" hidden novalidate>
+            <div class="form-header">
+              <h3>Create AI Skill</h3>
+              <p>Configure reusable instructions and required tools for the AI runtime.</p>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">1. Skill Metadata</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="sk-key">Skill Key <span class="required-mark">*</span></label>
+                  <input id="sk-key" name="skill_key" placeholder="e.g. financial-audit" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="sk-name">Skill Name <span class="required-mark">*</span></label>
+                  <input id="sk-name" name="name" placeholder="e.g. Financial Audit" required />
+                </div>
+                <div class="form-field col-span-full">
+                  <label class="form-label" for="sk-desc">Description</label>
+                  <input id="sk-desc" name="description" placeholder="Short summary of when this skill applies" />
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">2. Instructions &amp; Dependencies</p>
+              <div class="form-grid">
+                <div class="form-field col-span-full">
+                  <label class="form-label" for="sk-inst">Instructions <span class="required-mark">*</span></label>
+                  <textarea id="sk-inst" name="instructions" rows="3" placeholder="Step-by-step instructions for the AI assistant..." required></textarea>
+                </div>
+                <div class="form-field col-span-full">
+                  <label class="form-label" for="sk-tools">Required Tools</label>
+                  <input id="sk-tools" name="required_tools" placeholder="e.g. get_income_statement, get_balance_sheet" />
+                  <span class="field-hint">Comma-separated list of registered tool names.</span>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-outline">Reset</button>
+              <button type="button" id="cancel-add-skill" class="btn btn-outline">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Save Skill</span>
+              </button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Key</th><th>Name</th><th>Status</th><th>Version</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="skills-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Dynamic Tools -->
+        <section id="sec-tools" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>Dynamic Tool Registry</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Tool Name</th><th>System</th><th>Endpoint</th><th>Roles</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="tools-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Users & Roles -->
+        <section id="sec-users" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>Users &amp; Roles Management</h2>
+            <button id="toggle-add-user" type="button" class="btn btn-primary">+ Create User</button>
+          </div>
+          <form id="add-user-form" class="panel form-card" hidden novalidate>
+            <div class="form-header">
+              <h3>Create Platform User</h3>
+              <p>Accounts are stored in the Platform Database with hashed passwords.</p>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">1. Account Details</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="usr-name">Full Name <span class="required-mark">*</span></label>
+                  <input id="usr-name" name="name" placeholder="Full Name" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="usr-email">Email Address <span class="required-mark">*</span></label>
+                  <input id="usr-email" name="email" type="email" placeholder="user@company.com" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">2. Credentials &amp; Role</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="usr-pass">Password <span class="required-mark">*</span></label>
+                  <input id="usr-pass" name="password" type="password" placeholder="Minimum 6 characters" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="usr-role">Role <span class="required-mark">*</span></label>
+                  <select id="usr-role" name="role">
+                    <option value="user">user</option>
+                    <option value="admin">admin</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-outline">Reset</button>
+              <button type="button" id="cancel-add-user" class="btn btn-outline">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Create User</span>
+              </button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Execution Center -->
+        <section id="sec-executions" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>Execution Center &amp; Codegen</h2>
+            <button id="refresh-executions" type="button" class="btn btn-outline">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Command</th><th>System</th><th>By</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="executions-body"></tbody>
+            </table>
+          </div>
+          <div id="execution-diff-box" class="code-box" hidden></div>
+        </section>
+
+        <!-- Runtime Config -->
+        <section id="sec-config" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>AI Runtime Configuration (Non-Secret)</h2>
+          </div>
+          <form id="runtime-config-form" class="panel form-card" novalidate>
+            <div class="form-header">
+              <h3>Runtime Settings</h3>
+              <p>Tune active AI provider, model selection, RAG retrieval, and cache TTLs.</p>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">1. AI Provider &amp; Models</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="cfg-ai-provider">AI Provider <span class="required-mark">*</span></label>
+                  <select name="ai_provider" id="cfg-ai-provider">
+                    <option value="gemini">gemini</option>
+                    <option value="claude">claude</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-gemini-model">Gemini Model <span class="required-mark">*</span></label>
+                  <input name="gemini_model" id="cfg-gemini-model" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-claude-model">Claude Model <span class="required-mark">*</span></label>
+                  <input name="claude_model" id="cfg-claude-model" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-section">
+              <p class="form-section-title">2. RAG &amp; Cache Tuning</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="cfg-top-k">Vector Top-K <span class="required-mark">*</span></label>
+                  <input type="number" name="vector_top_k" id="cfg-top-k" min="1" max="50" required />
+                  <span class="field-hint">Allowed range: 1 to 50.</span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-cache-ttl">Cache TTL (seconds) <span class="required-mark">*</span></label>
+                  <input type="number" name="cache_ttl_seconds" id="cfg-cache-ttl" min="0" max="86400" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cfg-ans-ttl">Answer Cache TTL (seconds) <span class="required-mark">*</span></label>
+                  <input type="number" name="answer_cache_ttl_seconds" id="cfg-ans-ttl" min="0" max="86400" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="reset-config-btn" class="btn btn-outline">Reload Current</button>
+              <button type="submit" class="btn btn-primary">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Save Non-Secret Config</span>
+              </button>
+            </div>
+          </form>
+          <div id="secrets-status-panel" class="panel"></div>
+        </section>
+
+        <!-- Audit & Logs -->
+        <section id="sec-audit" class="admin-section" hidden>
+          <div class="section-header">
+            <h2>Audit &amp; Execution Logs</h2>
+            <button id="refresh-audit" type="button" class="btn btn-outline">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Time</th><th>Actor</th><th>Action</th><th>Resource</th><th>ID</th></tr>
+              </thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/form-utils.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>
